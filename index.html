@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Convite Especial 🎱</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    font-family:Arial, Helvetica, sans-serif;
+    overflow:hidden;
+}
+
+/* CARD */
+.card{
+    background:#0d3b2e;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 40px rgba(0,0,0,0.7);
+    z-index:2;
+    animation:fadeIn 1.5s ease;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+p{
+    font-size:17px;
+    margin-bottom:15px;
+}
+
+.local{
+    font-size:14px;
+    opacity:0.9;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#f4c542;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ffdb70;
+    transform:scale(1.05);
+}
+
+/* MESA */
+.pool-table{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:220px;
+    background:#145a32;
+    border-top:18px solid #4e342e;
+}
+
+/* BOLAS */
+.ball{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    position:absolute;
+    bottom:95px;
+}
+
+.white{
+    background:white;
+    left:18%;
+}
+
+.red{
+    background:red;
+    left:55%;
+}
+
+/* ANIMAÇÕES */
+@keyframes whiteMove{
+    0%{ left:18%; }
+    60%{ left:52%; }
+    100%{ left:48%; }
+}
+
+@keyframes redMove{
+    0%{ left:55%; }
+    100%{ left:75%; }
+}
+
+.white.animate{
+    animation:whiteMove 1.2s ease forwards;
+}
+
+.red.animate{
+    animation:redMove 1s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Convite Especial 🎱</h1>
+    <p>Que tal uma sinuca em um lugar aconchegante,<br>
+    com boa conversa e risadas?</p>
+
+    <div class="local">
+        📍 R. João Pessoa, 1245 - Vera Cruz,<br>
+        Criciúma - SC, 88810-020<br>
+        Van Tapi
+    </div>
+
+    <button onclick="jogar()">Aceita jogar comigo? 😉</button>
+</div>
+
+<div class="pool-table"></div>
+<div class="ball white" id="whiteBall"></div>
+<div class="ball red" id="redBall"></div>
+
+<script>
+function jogar(){
+    const white = document.getElementById("whiteBall");
+    const red = document.getElementById("redBall");
+
+    white.classList.add("animate");
+
+    setTimeout(()=>{
+        red.classList.add("animate");
+    }, 700);
+}
+</script>
+
+</body>
+</html>
